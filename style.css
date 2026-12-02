@@ -444,7 +444,7 @@ html[data-panel="achievements"] .content {
 
 #globeViz {
   position: relative;
-  width: 100%;
+  width: min(100%, 44rem); /* only binds on the big non-university rail */
   aspect-ratio: 1;
   max-width: 70vh; /* static safety cap for short viewports, not animated -- a
     max-width (not max-height) so width stays the one dimension anything
@@ -1192,47 +1192,6 @@ a:hover {
   :root {
     --globe-w: min(34rem, calc(100vw - 1112px));
   }
-
-  /* No grade-year grid to protect on these panels, and .panel's own 64ch
-     cap (60ch for .entry-desc) already leaves slack in the content column
-     the university formula above doesn't spend -- so it can give some of
-     that slack to the rail instead. Same min()-against-100vw shape as the
-     university formula above (so this band keeps its slope-1 property:
-     the content column's own width stays flat across it rather than
-     shrinking further as the viewport widens), just tuned to a smaller
-     content-column floor (verified against the rendered prose width, not
-     just the arithmetic).
-
-     1092px keeps this rail a flat 20px of #globeViz above university's own
-     at every width in this band (both formulas share the same 100vw
-     slope, so a fixed offset is a fixed gap) rather than the full-width
-     34rem this band used to reach -- af1f613 widened every non-university
-     rail to fill the space freed by .rail-extra's removal, which the owner
-     then found oversized; this pulls it back down to a size that's still
-     visibly, deliberately bigger than university's without the two
-     stacking to near-parity. A flat 70% cut (the size actually asked for)
-     doesn't work here: university's own globe is already 76-78% of this
-     band's pre-existing size through most of it, so anything near 70%
-     lands at or below university and erases the contrast outright -- this
-     band settles for something closer to 72-82% instead, tightest right
-     where university crowds it and loosest at 1440 where there's more
-     room. 37rem is comfortably above this band's own ceiling (591px at
-     1679px, just before the wide-screen rule below takes over) so it
-     stays inert, the same role 44rem played before. */
-  html[data-panel="intro"],
-  html[data-panel="projects"],
-  html[data-panel="skills"],
-  html[data-panel="contact"] {
-    --globe-w: min(37rem, calc(100vw - 1092px));
-    /* Shifts the globe left off the rail's right edge (see --globe-shift's
-       registration and #globeViz's use of it above) so it isn't flush
-       against the viewport edge -- university is untouched, since its own
-       rule never sets --globe-shift and the property defaults to 0. 4.5rem
-       matches .content's own horizontal padding (the vw term is flat here
-       too, same reason this band's --globe-w is flat -- see above), landing
-       the two side gaps within a few px of each other through this band. */
-    --globe-shift: 4.5rem;
-  }
 }
 
 /* Past 1680px the two grade-year columns above are no longer tight (the
@@ -1255,42 +1214,24 @@ a:hover {
   :root {
     --globe-w: clamp(34rem, 13rem + 20vw, 44rem);
   }
+}
 
-  /* Wider rail for every non-university panel, same reasoning as the band
-     below 1680px, scaled down the same way. Past this point university's
-     own #globeViz is pinned flat at 472px (see the override below) instead
-     of still growing with its rail, so a straight 70% cut of the old
-     712px-at-2560 ceiling (about 500px) lands only ~28px above that pin at
-     the narrow end of this band -- thin enough to read as parity on some
-     screens rather than the deliberate size difference the owner asked to
-     keep. 37rem keeps a steadier ~50px+ margin over university's 472px
-     across the band instead (widening further at the high end, where the
-     old rail had the most room to spare anyway), landing around 77-84% of
-     the old size rather than a flat 70% -- still a real, visible cut, just
-     eased back from literal 70% enough to not erase the contrast. 34rem +
-     3vw keeps it growing (so wide screens still get more globe than
-     narrow ones); the 40rem ceiling is a "big enough" cap in the same
-     spirit as the old 50rem, just scaled down with everything else. */
+/* Every panel except university gets a much bigger globe: its rail takes
+   all the width the content column doesn't need. 62rem = sidebar (15rem)
+   + content padding (2 x 4.5rem) + the 64ch (608px) panel cap, so the prose
+   never rewraps; min(100vw, 3600px) follows .layout's own max-width. The
+   globe itself is capped by #globeViz's width (44rem) and 70vh max-width.
+   --globe-shift cancels the rail's asymmetric padding (1.5rem left, 3rem
+   right) so the globe sits centred between the prose and the right edge
+   -- an equal 4.5rem either side while it fills the rail, and still
+   centred once it hits its cap on wide screens. */
+@media (min-width: 1440px) {
   html[data-panel="intro"],
   html[data-panel="projects"],
   html[data-panel="skills"],
   html[data-panel="contact"] {
-    --globe-w: clamp(37rem, 34rem + 3vw, 40rem);
-    /* Same left-shift as the band below 1680px (see --globe-shift there),
-       but growing with the viewport instead of flat: the gap this is
-       balancing against (content column's right edge to the globe) grows
-       with viewport width almost 1:1 up here, since neither the 64ch prose
-       column nor --globe-w's own growth comes close to keeping pace with
-       100vw, so a flat shift would fall further behind at every step past
-       1680px. 48vw - 46rem tracks that growth at roughly half its rate
-       (half of what's left over after --globe-w's own ~3vw claim on it),
-       landing the two side gaps within a few px of each other at 1920 and
-       2560 alike (checked against rendered measurements, not just the
-       arithmetic). The floor is the flat band's own 4.5rem, which the raw
-       calc already lands on almost exactly at 1680px (no visible seam);
-       32rem caps it "big enough, no bigger" the same way --globe-w is
-       capped above, clear of every width in current use. */
-    --globe-shift: clamp(4.5rem, 48vw - 46rem, 32rem);
+    --globe-w: calc(min(100vw, 3600px) - 62rem);
+    --globe-shift: 1.5rem;
   }
 }
 
