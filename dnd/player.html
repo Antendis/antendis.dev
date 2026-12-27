@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>Player view | Initiative tracker preview</title>
+  <meta name="description" content="Player view of the initiative tracker preview." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <script src="ui.js?v=20261227a"></script>
+  <link rel="stylesheet" href="dnd.css?v=20261227a" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a href="./" class="home">Tracker<span class="sr"> home</span></a>
+      <h1 class="sr">Player view</h1>
+    </div>
+  </header>
+  <main class="page">
+    <noscript><p class="notice">This page needs JavaScript to run.</p></noscript>
+    <p id="unsaved" class="notice" hidden>This browser is blocking storage, so tabs will not sync and a refresh will lose the fight. Private browsing is a common cause.</p>
+    <section id="choose" hidden>
+      <p id="gone" class="notice" hidden>Your character is no longer in this fight. Choose another or join again.</p>
+      <h2 id="choose-title" tabindex="-1">Choose your character</h2>
+      <p id="no-characters" hidden>No characters are in the fight yet. Join below.</p>
+      <ul id="characters" class="characters"></ul>
+      <h2>Or join as someone new</h2>
+      <form id="join" novalidate>
+        <div class="field">
+          <label for="j-name">Character name</label>
+          <input id="j-name" name="name" type="text" maxlength="40" autocomplete="off" aria-describedby="j-name-error" />
+          <p id="j-name-error" class="error" data-error="name"></p>
+        </div>
+        <div class="grid">
+          <div class="field">
+          <label for="j-ac">AC</label>
+          <input id="j-ac" name="ac" type="number" step="1" autocomplete="off" aria-describedby="j-ac-error" />
+          <p id="j-ac-error" class="error" data-error="ac"></p>
+        </div>
+          <div class="field">
+          <label for="j-maxHp">Max HP</label>
+          <input id="j-maxHp" name="maxHp" type="number" step="1" autocomplete="off" aria-describedby="j-maxHp-error" />
+          <p id="j-maxHp-error" class="error" data-error="maxHp"></p>
+        </div>
+          <div class="field">
+          <label for="j-init">Initiative</label>
+          <input id="j-init" name="init" type="number" step="1" autocomplete="off" aria-describedby="j-init-error" />
+          <p id="j-init-error" class="error" data-error="init"></p>
+        </div>
+        </div>
+        <div class="field">
+          <label for="j-sheet">D&amp;D Beyond sheet link (optional)</label>
+          <input id="j-sheet" name="sheet" type="url" inputmode="url" placeholder="https://www.dndbeyond.com/characters/…" autocomplete="off" aria-describedby="j-sheet-error" />
+          <p id="j-sheet-error" class="error" data-error="sheet"></p>
+        </div>
+        <p class="error" data-error="form" role="alert"></p>
+        <button class="btn btn-primary btn-wide" type="submit">Join fight</button>
+      </form>
+    </section>
+
+    <section id="play" hidden>
+      <p id="announce" class="sr" role="alert"></p>
+      <div id="turn" class="turn">
+        <p class="turn-top"><span id="round"></span> <span id="turn-shape" aria-hidden="true"></span></p>
+        <h2 id="turn-title" tabindex="-1"></h2>
+        <p id="turn-detail"></p>
+      </div>
+
+      <section class="me" aria-labelledby="my-name">
+        <div class="me-head"><h2 id="my-name"></h2><span id="my-status"></span></div>
+        <dl class="stats">
+          <div class="stat-hp"><dt>HP</dt><dd id="my-hp"></dd></div>
+          <div><dt>AC</dt><dd id="my-ac"></dd></div>
+          <div><dt>Initiative</dt><dd id="my-init"></dd></div>
+        </dl>
+        <div id="hp-bar" class="hp-bar" aria-hidden="true"></div>
+        <h3 class="sr">Conditions</h3>
+        <ul id="my-conditions" class="tags"></ul>
+        <a id="sheet" class="btn btn-wide" target="_blank" rel="noopener noreferrer" hidden>My sheet<span class="sr"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a>
+        <details id="sheet-details">
+          <summary id="sheet-add">Add a D&amp;D Beyond sheet link</summary>
+          <form id="sheet-form" novalidate>
+            <div class="field">
+          <label for="s-sheet">Sheet link</label>
+          <input id="s-sheet" name="sheet" type="url" inputmode="url" placeholder="https://www.dndbeyond.com/characters/…" autocomplete="off" aria-describedby="s-sheet-error" />
+          <p id="s-sheet-error" class="error" data-error="sheet"></p>
+        </div>
+            <p class="error" data-error="form" role="alert"></p>
+            <button class="btn" type="submit">Save link</button>
+          </form>
+        </details>
+      </section>
+
+      <h2>Turn order</h2>
+      <ol id="order" class="order"></ol>
+      <button id="change" class="btn" type="button">Change character</button>
+      <p class="small">Preview: syncs only between tabs in this browser.</p>
+    </section>
+  </main>
+
+  <script src="rules.js?v=20261227a"></script>
+  <script src="sync.js?v=20261227a"></script>
+  <script src="player.js?v=20261227a"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>Initiative tracker preview</title>
+  <meta name="description" content="A preview of a D&amp;D 5e initiative tracker." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <script src="ui.js?v=20261227a"></script>
+  <link rel="stylesheet" href="dnd.css?v=20261227a" />
+</head>
+<body>
+  <main class="page landing">
+    <h1>Initiative tracker</h1>
+    <p>For D&amp;D 5e, 2024 rules.</p>
+    <p class="notice"><strong>This is a preview.</strong> It only syncs between tabs in one browser on one device. Players on their own phones will not see your fight.</p>
+    <p id="unsaved" class="notice" hidden>This browser is blocking storage, so tabs will not sync and a refresh will lose the fight. Private browsing is a common cause.</p>
+    <noscript><p class="notice">This page needs JavaScript to run.</p></noscript>
+    <nav class="choices" aria-label="Choose a view">
+      <a class="btn btn-primary btn-wide" href="dm.html">DM view</a>
+      <a class="btn btn-wide" href="player.html">Player view</a>
+    </nav>
+    <section aria-labelledby="try-title">
+      <h2 id="try-title">Try it out</h2>
+      <p>Load four characters and five monsters, then open the DM view and the player view in separate tabs.</p>
+      <button id="sample" class="btn btn-wide" type="button">Load sample fight</button>
+      <p id="message" role="status"></p>
+    </section>
+    <p><a href="../">Back to antendis.dev</a></p>
+  </main>
+
+  <script src="rules.js?v=20261227a"></script>
+  <script src="sync.js?v=20261227a"></script>
+  <script src="landing.js?v=20261227a"></script>
+</body>
+</html>

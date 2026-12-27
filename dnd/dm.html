@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>DM view | Initiative tracker preview</title>
+  <meta name="description" content="DM view of the initiative tracker preview." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+  <script src="ui.js?v=20261227a"></script>
+  <link rel="stylesheet" href="dnd.css?v=20261227a" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a href="./" class="home">Tracker<span class="sr"> home</span></a>
+      <h1 class="sr">DM view</h1>
+      <p class="bar-now"><span id="round">Not started</span> <strong id="now"></strong></p>
+      <p id="secret" class="secret" hidden></p>
+    </div>
+  </header>
+  <main class="page">
+    <noscript><p class="notice">This page needs JavaScript to run.</p></noscript>
+    <p id="unsaved" class="notice" hidden>This browser is blocking storage, so tabs will not sync and a refresh will lose the fight. Private browsing is a common cause.</p>
+    <div id="empty" hidden>
+      <p>Add a combatant, or load the sample fight to look around.</p>
+    </div>
+    <h2 class="sr">Turn order</h2>
+    <ol id="order" class="order"></ol>
+    <div class="actions fight-actions">
+      <button id="add" class="btn" type="button">Add combatant</button>
+      <button id="sample" class="btn" type="button">Load sample fight</button>
+      <button id="clear" class="btn" type="button">Clear fight</button>
+    </div>
+    <p class="small">Preview: syncs only between tabs in this browser. <a href="player.html" target="_blank" rel="noopener">Open the player view in a new tab</a></p>
+  </main>
+  <footer class="dock">
+    <div class="dock-inner">
+      <div id="checks" class="checks"></div>
+      <p id="message" class="message" role="status"></p>
+      <div class="dock-buttons">
+        <button id="undo" class="btn" type="button" disabled><span>Undo<span id="undo-label"></span></span></button>
+        <button id="next" class="btn btn-primary btn-next" type="button" disabled>Start fight</button>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form" novalidate>
+      <h2 id="editor-title">Add combatant</h2>
+      <fieldset id="kind" class="kind">
+        <legend>Type</legend>
+        <label><input type="radio" name="kind" value="pc" checked /> Character</label>
+        <label><input type="radio" name="kind" value="monster" /> Monster</label>
+      </fieldset>
+      <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" maxlength="40" autocomplete="off" aria-describedby="f-name-error" />
+          <p id="f-name-error" class="error" data-error="name"></p>
+        </div>
+      <div class="grid">
+        <div class="field">
+          <label for="f-init">Initiative</label>
+          <input id="f-init" name="init" type="number" step="1" autocomplete="off" aria-describedby="f-init-error" />
+          <p id="init-hint" class="small"></p><p id="f-init-error" class="error" data-error="init"></p>
+        </div>
+        <div class="field">
+          <label for="f-ac">AC</label>
+          <input id="f-ac" name="ac" type="number" step="1" autocomplete="off" aria-describedby="f-ac-error" />
+          <p id="f-ac-error" class="error" data-error="ac"></p>
+        </div>
+        <div class="field">
+          <label for="f-maxHp">Max HP</label>
+          <input id="f-maxHp" name="maxHp" type="number" step="1" autocomplete="off" aria-describedby="f-maxHp-error" />
+          <p id="f-maxHp-error" class="error" data-error="maxHp"></p>
+        </div>
+        <div class="field">
+          <label for="f-hp">Current HP</label>
+          <input id="f-hp" name="hp" type="number" step="1" autocomplete="off" aria-describedby="f-hp-error" />
+          <p class="small">Blank means full.</p><p id="f-hp-error" class="error" data-error="hp"></p>
+        </div>
+      </div>
+      <div class="field" id="sheet-field">
+          <label for="f-sheet">D&amp;D Beyond sheet link (optional)</label>
+          <input id="f-sheet" name="sheet" type="url" inputmode="url" placeholder="https://www.dndbeyond.com/characters/…" autocomplete="off" aria-describedby="f-sheet-error" />
+          <p id="f-sheet-error" class="error" data-error="sheet"></p>
+        </div>
+      <div id="monster-fields" hidden>
+        <div class="field">
+          <label for="f-count">How many?</label>
+          <input id="f-count" name="count" type="number" step="1" min="1" max="12" value="1" autocomplete="off" aria-describedby="f-count-error" />
+          <p class="small">Two or more share one turn.</p><p id="f-count-error" class="error" data-error="count"></p>
+        </div>
+        <label class="checkbox"><input type="checkbox" name="hidden" /> Start hidden from players</label>
+      </div>
+      <p class="error" data-error="form" role="alert"></p>
+      <div class="actions">
+        <button id="save" class="btn btn-primary" type="submit">Add</button>
+        <button id="cancel" class="btn" type="button">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="rules.js?v=20261227a"></script>
+  <script src="sync.js?v=20261227a"></script>
+  <script src="dm.js?v=20261227a"></script>
+</body>
+</html>
